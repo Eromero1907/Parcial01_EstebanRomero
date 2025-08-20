@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Estadísticas{% endblock %}
+{% block content %}
+<h2>Estadísticas de vuelos</h2>
+
+<p>Nacionales: {{ national_count }}, Internacionales: {{ international_count }}</p>
+
+<p>Precio promedio de vuelos Nacionales:
+    {% if national_avg %}
+    ${{ national_avg|floatformat:2 }}
+    {% else %}
+    N/A
+    {% endif %}
+</p>
+{% endblock %}

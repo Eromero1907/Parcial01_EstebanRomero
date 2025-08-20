@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}Registrar vuelo{% endblock %}
+{% block content %}
+<h2>Registrar vuelo</h2>
+
+<form method="post">
+    {% csrf_token %}
+    <label for="id_name">Nombre:</label><br>
+    {{ form.name }}<br><br>
+
+    <label for="id_type">Tipo:</label><br>
+    {{ form.type }}<br><br>
+
+    <label for="id_price">Precio:</label><br>
+    {{ form.price }}<br><br>
+
+    {% if form.errors %}
+    <div>
+        <strong>Errores:</strong>
+        <ul>
+            {% for field, errors in form.errors.items %}
+            {% for e in errors %}<li>{{ field }}: {{ e }}</li>{% endfor %}
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+
+    <button type="submit">Guardar</button>
+</form>
+{% endblock %}

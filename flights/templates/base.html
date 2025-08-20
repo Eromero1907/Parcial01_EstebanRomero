@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Rionegro Flights{% endblock %}</title>
+</head>
+
+<body>
+    <h1>Rionegro Flights</h1>
+    <nav>
+        <a href="{% url 'home' %}">Inicio</a> |
+        <a href="{% url 'flight_create' %}">Registrar vuelos</a> |
+        <a href="{% url 'flight_list' %}">Listar vuelos</a> |
+        <a href="{% url 'flight_stats' %}">Estadísticas</a>
+    </nav>
+    <hr>
+    {% block content %}{% endblock %}
+</body>
+
+</html>

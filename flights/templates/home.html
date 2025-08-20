@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %}Inicio{% endblock %}
+{% block content %}
+<p>Seleccione una opción:</p>
+<ul>
+    <li><a href="{% url 'flight_create' %}">Registrar vuelo</a></li>
+    <li><a href="{% url 'flight_list' %}">Listar vuelos</a></li>
+    <li><a href="{% url 'flight_stats' %}">Estadísticas de vuelos</a></li>
+</ul>
+{% endblock %}
